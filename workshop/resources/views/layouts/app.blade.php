@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +9,7 @@
 </head>
 <body>
 
-    @include('partials.navbar')
+    @include('components.navbar')
 
     <main class="container">
         @yield('content')
