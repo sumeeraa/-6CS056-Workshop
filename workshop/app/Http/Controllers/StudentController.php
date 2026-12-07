@@ -10,10 +10,44 @@ class StudentController extends Controller
 {
     public function index()
     {
-        $students = Student::all();
-
-        return view('student.list', compact('students'));
+        return view('student.list');
     }
+
+    public function data(Request $request)
+    {
+        $search = trim($request->input('search', ''));
+
+        $query = Student::query();
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('phone', 'like', "%{$search}%");
+            });
+        }
+
+        $students = $query->orderBy('id')->paginate(10);
+
+        $studentData = $students->getCollection()->map(function ($student) {
+            return [
+                'id' => $student->id,
+                'name' => $student->name,
+                'email' => $student->email,
+                'phone' => $student->phone,
+                'date_of_birth' => $student->date_of_birth?->format('Y-m-d'),
+                'age' => $student->age,
+            ];
+        });
+
+        return response()->json([
+            'students' => $studentData,
+            'current_page' => $students->currentPage(),
+            'last_page' => $students->lastPage(),
+        ]);
+    }
+
+    
 
     public function create()
     {
