@@ -36,10 +36,18 @@
     required
 />
 
-<button type="submit" class="btn btn-primary">
-    {{ $student?->exists ? 'Update Student' : 'Create Student' }}
-</button>
+<div class="flex flex-wrap gap-3">
 
-<a href="{{ route('students.index') }}" class="btn btn-secondary">
-    Cancel
-</a>
+    <button
+        type="submit"
+        class="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 cursor-pointer"
+    >
+        {{ $student?->exists ? 'Update Student' : 'Create Student' }}
+    </button>
+
+    <a href="{{ route('students.index') }}"
+       class="rounded-lg border border-gray-300 bg-white px-6 py-3 font-semibold text-gray-700 transition hover:bg-gray-100">
+        Cancel
+    </a>
+
+</div>

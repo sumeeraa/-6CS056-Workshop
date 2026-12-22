@@ -24,7 +24,7 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($credentials)) {                                      //authenication
             $request->session()->regenerate();
 
             return redirect()->intended('/courses');
